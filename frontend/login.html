@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p41B+u6o3G/h3u6+i1/B4lO1fQ9+h9+S21/g+h8+o+A=" crossorigin="" />    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-2Kj3+WzBvBvN+F8j7/fB7+h4/j4/E9+S21/g+h8+o+A=" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="./style.css"
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="overlay">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>House Price Prediction</h2>
+                <p>Login to access the platform</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="user-login">User Login</button>
+                <button class="tab-btn" data-tab="admin-login">Admin Login</button>
+            </div>
+            
+            <div class="login-form-container">
+                <!-- User Login Form -->
+                <form id="user-login-form" class="login-form active">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox" id="remember-me">
+                            <span >Remember</span>
+                        </label>
+                        <a href="#" id="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">Login as User</button>
+                    <div class="register-link">
+                        <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                    </div>
+                </form>
+                
+                <!-- Admin Login Form -->
+                <form id="admin-login-form" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="text" id="admin-username" placeholder="Admin ID" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="admin-password" placeholder="Admin Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="admin-secret" placeholder="Secret Key" required>
+                    </div>
+                    <button type="submit" class="login-btn admin-btn">Login as Admin</button>
+                </form>
+                
+                <!-- Registration Form -->
+                <form id="register-form" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-username" placeholder="Choose Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Create Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Create Account</button>
+                    <div class="register-link">
+                        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="login-footer">
+                <p>© 2023 House Price Prediction. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', () => {
+                const passwordField = icon.previousElementSibling;
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordField.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        });
+        // Switch Between Tabs
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+                
+                button.classList.add('active');
+                document.getElementById(button.getAttribute('data-tab') + '-form').classList.add('active');
+            });
+        });
+        // Show Registration Form
+        document.getElementById('show-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('register-form').classList.add('active');
+        });
+        // Show Login Form
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('actives'));
+            document.querySelector('.tab-btn[data-tab="user-login"]').classList.add('active');
+            document.getElementById('user-login-form').classList.add('active');
+        });
+        // Handle Form Submissions (Placeholder)
+        document.getElementById('user-login-form').addEventListener('submit', (elsevent) => {
+            elsevent.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if(username === "sakshi" && password === "12345") {
+               window.location.href = "index.html";  // Redirect to main page on successful login
+                // Add actual login logic here
+            } else {
+                alert('Invalid Credentials');
+            }
+
+        });
+        document.getElementById('admin-login-form').addEventListener('submit', (elsevent) => {
+            elsevent.preventDefault();
+          const adminUsername = document.getElementById('admin-username').value;
+            const adminPassword = document.getElementById('admin-password').value;
+            const adminSecret = document.getElementById('admin-secret').value;
+            if(adminUsername === "admin" && adminPassword === "admin123" && adminSecret === "secretkey") {
+                alert('Admin Login Successful but no admin panel available');
+                // Add actual admin login logic here
+            } else {
+                alert('Invalid Admin Credentials');
+            }
+            
+        });
+        document.getElementById('register-form').addEventListener('submit', (elsevent) => {
+            elsevent.preventDefault();
+            alert('Registration Submitted');
+            // Add actual registration logic here
+        });
+        // Handle Forgot Password (Placeholder)
+        document.getElementById('forgot-password').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Forgot Password Clicked');
+            // Add actual forgot password logic here
+        });
+        // Optionally, you can add logic to close the overlay after successful login
+        // document.getElementById('login-overlay').style.display = 'none';
+
+    </script>
+
+   
+</body>
+</html>

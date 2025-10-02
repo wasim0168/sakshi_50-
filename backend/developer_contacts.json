@@ -1,0 +1,10 @@
+{
+  "Mumbai": [
+    {"name": "Lodha Group", "phone": "022-12345678", "email": "info@lodhagroup.com", "website": "https://lodhagroup.com"},
+    {"name": "Rustomjee", "phone": "022-87654321", "email": "sales@rustomjee.com", "website": "https://rustomjee.com"}
+  ],
+  "Delhi": [
+    {"name": "DLF Limited", "phone": "011-12345678", "email": "contact@dlf.in", "website": "https://dlf.in"},
+    {"name": "Emaar India", "phone": "011-87654321", "email": "info@emaarindia.com", "website": "https://emaarindia.com"}
+  ]
+}

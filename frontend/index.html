@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="./styles.css">
+     <link rel="stylesheet" href="./style/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    
+</head>
+<style>
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .logo {
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: rotate(1deg) scale(1.1);
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    /* padding: 8px 15px; */
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-size: 1.3em;
+    color: #fff200;
+  }
+
+  .nav-links li a:hover {
+    background-color: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+    padding: 10%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    text-decoration: underline;
+  }
+
+  /* Responsive Navbar */
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+      padding: 15px 20px;
+    }
+
+    .nav-links {
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 10px;
+    }
+  }
+
+</style>
+<body>
+    <header>
+  <nav class="navbar"> 
+    <img src="./images/Gemini_Generated_Image_f916y5f916y5f916.png" height="50px" width="300px" alt="Logo" class="logo">
+    <h1>House Price Prediction</h1>
+    <ul class="nav-links">
+      
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="#" id="logout">logout</a></li>
+
+    </ul>
+  </nav>
+</header>
+    <div class="container">
+        <!-- <header>
+            <p>Get accurate property price predictions with local amenities information</p>
+        </header> -->
+        
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Enter Property Details</h2>
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label for="location">Location/City:</label>
+                        <input type="text" id="location" name="location" list="city-list" required>
+                        <datalist id="city-list">
+                            <option value="Mumbai">
+                            <option value="Delhi">
+                            <option value="Bangalore">
+                            <option value="Hyderabad">
+                            <option value="Chennai">
+                            <option value="Kolkata">
+                            <option value="Pune">
+                            <option value="Ahmedabad">
+                        </datalist>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="area">Area (sq ft):</label>
+                        <input type="number" id="area" name="area" min="100" max="10000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bhk">BHK Configuration:</label>
+                        <select id="bhk" name="bhk" required>
+                            <option value="">Select BHK</option>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5 BHK</option>
+                            <option value="6">6 BHK</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="utilities">Utilities Included:</label>
+                        <select id="utilities" name="utilities" required>
+                            <option value="">Select Utilities</option>
+                            <option value="basic">Basic (Water, Electricity)</option>
+                            <option value="standard">Standard (Water, Electricity, Gas)</option>
+                            <option value="premium">Premium (All Utilities + Internet)</option>
+                            <option value="luxury">Luxury (All Utilities + Smart Home)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Property Age (years):</label>
+                        <input type="number" id="age" name="age" min="0" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="furnishing">Furnishing:</label>
+                        <select id="furnishing" name="furnishing" required>
+                            <option value="unfurnished">Unfurnished</option>
+                            <option value="semi-furnished">Semi-Furnished</option>
+                            <option value="fully-furnished">Fully Furnished</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="predict-btn">Predict Price</button>
+                </form>
+                
+                <div id="loading-indicator" class="hidden">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing property data and local amenities...</p>
+                </div>
+                
+                <div id="prediction-result" class="hidden">
+                    <h3>Predicted Price: <span id="predicted-price"></span></h3>
+                    <p>Development Potential: <span id="development-potential"></span></p>
+                </div>
+            </div>
+            
+            <div class="visualization-section">
+                <h2>Property Analysis <span style="font-size: medium;margin:3%;padding: 0%;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color: rgb(255, 98, 0);margin-bottom:10px ;">Get accurate property price predictions with local amenities information</span></h2>
+                <div class="tabss" style="display: flex;background-color: antiquewhite;padding: 10px; border-radius: 10px;">
+                    <button class="tab-button actives" data-tab="map">Map & Amenities</button>
+                    <!-- <button class="tab-button" data-tab="charts">Market Charts</button>
+                    <button class="tab-button" data-tab="developers">Developers</button>
+                    <button class="tab-button" data-tab="property">Property Images</button> -->
+                </div>
+                
+                <div class="tab-content" style="margin-top: 10px;">
+                    <div id="map-tab" class="tab-pane active">
+                        <div class="map-controls">
+                            <label>Show Amenities:</label>
+                            <div class="amenity-checkboxes" style="display: flex;">
+                                <label><input type="checkbox" name="amenity" value="hospital" checked> Hospitals</label>
+                                <label><input type="checkbox" name="amenity" value="temple" checked> Temples</label>
+                                <label><input type="checkbox" name="amenity" value="police" checked> Police Stations</label>
+                                <label><input type="checkbox" name="amenity" value="school" checked> Schools</label>
+                                <label><input type="checkbox" name="amenity" value="mall" checked> Shopping Malls</label>
+                            </div>
+                        </div>
+                        <div id="map"></div>
+                        <!-- <div id="map-result" class="result-text hidden">
+                            <h3>Property Analysis Complete</h3>
+                            <p>Predicted Price: <span id="map-price"></span></p>
+                            <p>Location: <span id="map-location"></span></p>
+                            <p>Property Details: <span id="map-details"></span></p>
+                            <div class="amenities-list">
+                                <h4>Nearby Amenities:</h4>
+                                <div id="amenities-container"></div>
+                            </div>
+                        </div> -->
+                    </div>
+                    
+                    <div id="charts-tab" class="tab-pane">
+                        <div class="chart-controls">
+                            <label for="chart-type">Chart Type:</label>
+                            <select id="chart-type">
+                                <option value="price_trend">Price Trend</option>
+                                <option value="price_comparison">Location Comparison</option>
+                                <option value="feature_impact">Feature Impact</option>
+                                <option value="market_analysis">Market Analysis</option>
+                                <option value="development_potential">Development Potential</option>
+                            </select>
+                            
+                            <label for="time-range">Time Range:</label>
+                            <select id="time-range">
+                                <option value="3">3 Months</option>
+                                <option value="6" selected>6 Months</option>
+                                <option value="12">1 Year</option>
+                                <option value="24">2 Years</option>
+                            </select>
+                        </div>
+                        
+                        <div id="charts-container">
+                            <div class="chart-container">
+                                <h3 id="chart-title">Price Trend</h3>
+                                <canvas id="price-chart"></canvas>
+                            </div>
+                            
+                            <div class="chart-stats">
+                                <div class="stat-card">
+                                    <h4>Average Price</h4>
+                                    <p id="avg-price">-</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Price Change</h4>
+                                    <p id="price-change">-</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Properties</h4>
+                                    <p id="transactions">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="developers-tab" class="tab-pane">
+                        <h3>Local Developers & Builders</h3>
+                        <div id="developers-list"></div>
+                    </div>
+                    
+                    <div id="property-tab" class="tab-pane">
+                        <h3>Property Images for <span id="city-name">Selected City</span></h3>
+                        <div id="property-images" class="property-gallery">
+                            <div class="image-placeholder">
+                                <p>Select a location to view property images</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer style=" text-align: center; padding: 20px;background: linear-gradient(90deg, #4b6cb7, #182848); margin-top: 20px;color: aliceblue;">
+        <p>&copy; 2025 House Price Prediction. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- <script src="script.js"></script> -->
+     <script src="new.js"></script>
+     <script>
+        // logout logic
+        document.querySelector('#logout').addEventListener('click', (event) => {
+            event.preventDefault();
+            // Add actual logout logic here
+            localStorage.clear();
+            window.location.href = "login.html";  // Redirect to login page after logout
+            alert('Logout Successful');
+
+        });
+     </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+    "Mumbai": [
+        {
+            "name": "Lilavati Hospital",
+            "address": "A-791, Bandra Reclamation, Bandra West",
+            "type": "Multi-specialty",
+            "lat": 19.0522,
+            "lng": 72.8245
+        },
+        {
+            "name": "Kokilaben Dhirubhai Ambani Hospital",
+            "address": "Rao Saheb Achutrao Patwardhan Marg, Four Bungalows",
+            "type": "Multi-specialty",
+            "lat": 19.1264,
+            "lng": 72.8279
+        }
+    ],
+    "Delhi": [
+        {
+            "name": "Apollo Hospital",
+            "address": "Mathura Road, Sarita Vihar",
+            "type": "Multi-specialty",
+            "lat": 28.5355,
+            "lng": 77.2630
+        },
+        {
+            "name": "AIIMS Hospital",
+            "address": "Sri Aurobindo Marg, Ansari Nagar",
+            "type": "Government",
+            "lat": 28.5672,
+            "lng": 77.2100
+        }
+    ],
+    "Bangalore": [
+        {
+            "name": "Manipal Hospital",
+            "address": "HAL Airport Road, Kodihalli",
+            "type": "Multi-specialty",
+            "lat": 12.9583,
+            "lng": 77.6422
+        },
+        {
+            "name": "Fortis Hospital",
+            "address": "Bannerghatta Road",
+            "type": "Multi-specialty",
+            "lat": 12.8939,
+            "lng": 77.5978
+        }
+    ]
+}

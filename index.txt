@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p41B+u6o3G/h3u6+i1/B4lO1fQ9+h9+S21/g+h8+o+A=" crossorigin="" />    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-2Kj3+WzBvBvN+F8j7/fB7+h4/j4/E9+S21/g+h8+o+A=" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="./style.css"
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="overlay">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>House Price Prediction</h2>
+                <p>Login to access the platform</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="user-login">User Login</button>
+                <button class="tab-btn" data-tab="admin-login">Admin Login</button>
+            </div>
+            
+            <div class="login-form-container">
+                <!-- User Login Form -->
+                <form id="user-login-form" class="login-form active">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox" id="remember-me">
+                            <span >Remember</span>
+                        </label>
+                        <a href="#" id="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">Login as User</button>
+                    <div class="register-link">
+                        <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                    </div>
+                </form>
+                
+                <!-- Admin Login Form -->
+                <form id="admin-login-form" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user-shield"></i>
+                        <input type="text" id="admin-username" placeholder="Admin ID" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="admin-password" placeholder="Admin Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="admin-secret" placeholder="Secret Key" required>
+                    </div>
+                    <button type="submit" class="login-btn admin-btn">Login as Admin</button>
+                </form>
+                
+                <!-- Registration Form -->
+                <form id="register-form" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-username" placeholder="Choose Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Create Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Create Account</button>
+                    <div class="register-link">
+                        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="login-footer">
+                <p>© 2023 House Price Prediction. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (hidden until login) -->
+    <div id="main-app" class="hidden">
+        <div class="navbar">
+            <div class="nav-brand">
+                <!-- <h2><i class="fas fa-home"></i> HousePricePrediction</h2> -->
+                 <img src="./images/logo.png" height="50" alt="House Price Prediction Logo" class="logo">
+            </div>
+            <div class="nav-links">
+                <!-- <a href="#" class="nav-link active" data-section="prediction" style="color: black;font-weight: bold;font-size: 13px;"><i class="fas fa-chart-line"></i> Prediction</a> -->
+                <a href="#" class="nav-link" data-section="dashboard" style="color: black;font-weight: bold;font-size: 13px;"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-section="analytics" style="color: black;font-weight: bold;font-size: 13px;"><i class="fa-solid fa-magnifying-glass-chart"></i> Analytics</a>
+                <a href="#" class="nav-link admin-only hidden" data-section="admin"><i class="fas fa-cog"></i> Admin</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-dropdown">
+                    <button class="user-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="user-display-name">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logout-btn" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Prediction Section -->
+            <div id="prediction-section" class="app-section">
+                <header>
+                    <!-- <h1>House Price Prediction</h1> -->
+                </header>
+                
+                <div class="main-content">
+                    <div class="input-section">
+                        <h2>Enter Property Details</h2>
+                        <form id="prediction-form">
+                            <div class="form-group">
+                                <label for="location">Location:</label>
+                                <select id="location" name="location" required>
+                                    <option value="">Select a location</option>
+                                    <option value="Downtown">Downtown</option>
+                                    <option value="Suburbia">Suburbia</option>
+                                    <option value="Westside">Westside</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="area">Area (sq ft):</label>
+                                <input type="number" id="area" name="area" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bedrooms">Bedrooms:</label>
+                                <input type="number" id="bedrooms" name="bedrooms" min="1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bathrooms">Bathrooms:</label>
+                                <input type="number" id="bathrooms" name="bathrooms" min="1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age">Property Age (years):</label>
+                                <input type="number" id="age" name="age" min="0" required>
+                            </div>
+                            
+                            <button type="submit" id="predict-btn">Predict Price</button>
+                        </form>
+                        
+                        <div id="loading-indicator" class="hidden">
+                            <div class="loading-spinner"></div>
+                            <p>Analyzing property data...</p>
+                        </div>
+                        
+                        <div id="prediction-result" class="hidden">
+                            <h3>Predicted Price: <span id="predicted-price"></span></h3>
+                        </div>
+                    </div>
+                    
+                    <div class="visualization-section">
+                        <h2>Market Analysis</h2>
+                        <div class="tabs">
+                            <button class="tab-button active" data-tab="map">Map</button>
+                            <button class="tab-button" data-tab="charts">Charts</button>
+                            <button class="tab-button" data-tab="developers">Developers</button>
+                            <button class="tab-button" data-tab="hospitals">Hospitals</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div id="map-tab" class="tab-pane active">
+                                <div id="map"></div>
+                                <div id="map-result" class="result-text hidden">
+                                    <h3>Property Analysis Complete</h3>
+                                    <p>Predicted Price: <span id="map-price"></span></p>
+                                    <p>Location: <span id="map-location"></span></p>
+                                    <p>Property Details: <span id="map-details"></span></p>
+                                </div>
+                            </div>
+                            
+                            <div id="charts-tab" class="tab-pane">
+                                <div class="chart-controls">
+                                    <label for="chart-type">Chart Type:</label>
+                                    <select id="chart-type">
+                                        <option value="price_trend">Price Trend</option>
+                                        <option value="price_comparison">Location Comparison</option>
+                                        <option value="feature_impact">Feature Impact</option>
+                                        <option value="market_analysis">Market Analysis</option>
+                                    </select>
+                                    
+                                    <label for="time-range">Time Range:</label>
+                                    <select id="time-range">
+                                        <option value="3">3 Months</option>
+                                        <option value="6" selected>6 Months</option>
+                                        <option value="12">1 Year</option>
+                                        <option value="24">2 Years</option>
+                                    </select>
+                                </div>
+                                
+                                <div id="charts-container">
+                                    <div class="chart-container">
+                                        <h3 id="chart-title">Price Trend</h3>
+                                        <canvas id="price-chart"></canvas>
+                                    </div>
+                                    
+                                    <div class="chart-stats">
+                                        <div class="stat-card">
+                                            <h4>Average Price</h4>
+                                            <p id="avg-price">-</p>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h4>Price Change</h4>
+                                            <p id="price-change">-</p>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h4>Transactions</h4>
+                                            <p id="transactions">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="developers-tab" class="tab-pane">
+                                <h3>Local Developers</h3>
+                                <div id="developers-list"></div>
+                            </div>
+                            
+                            <div id="hospitals-tab" class="tab-pane">
+                                <h3>Nearby Hospitals</h3>
+                                <div id="hospitals-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="app-section hidden">
+                <h2>User Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Properties Viewed</h3>
+                        <p id="properties-viewed">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Predictions Made</h3>
+                        <p id="predictions-made">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Favorites</h3>
+                        <p id="favorites-count">0</p>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activity-list" class="activity-list">
+                        <p>No recent activity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="admin-section" class="app-section hidden">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-controls">
+                    <div class="admin-card">
+                        <h3>User Management</h3>
+                        <div class="user-list" id="user-list">
+                            <p>Loading users...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <h3>System Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <h4>Total Users</h4>
+                                <p id="total-users">0</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Active Today</h4>
+                                <p id="active-today">0</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>Predictions Made</h4>
+                                <p id="total-predictions">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="new.js"></script>
+</body>
+</html>
